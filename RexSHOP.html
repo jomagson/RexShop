@@ -1,0 +1,3790 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RexShop Elite - فروشگاه گیمینگ حرفه‌ای</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ==================== VARIABLES & THEME ==================== */
+:root {
+  /* تم تاریک (پیش‌فرض) */
+  --bg-primary-dark: #0a0e17;
+  --bg-secondary-dark: #0f1420;
+  --bg-gradient-dark: radial-gradient(circle at 20% 20%, rgba(123, 97, 255, 0.08) 0%, transparent 20%),
+                     radial-gradient(circle at 80% 80%, rgba(0, 255, 213, 0.05) 0%, transparent 20%),
+                     linear-gradient(135deg, #0a0e17 0%, #0d1117 100%);
+  --glass-dark: rgba(255, 255, 255, 0.05);
+  --glass-border-dark: rgba(255, 255, 255, 0.08);
+  --card-dark: #131825;
+  --card-hover-dark: #1a2130;
+  --text-primary-dark: #f1f5f9;
+  --text-secondary-dark: #94a3b8;
+  --text-tertiary-dark: #64748b;
+  --accent-primary: #00ffd5;
+  --accent-secondary: #7b61ff;
+  --accent-tertiary: #ff2d95;
+  --gradient-primary: linear-gradient(135deg, #7b61ff 0%, #00ffd5 50%, #ff2d95 100%);
+  --gradient-secondary: linear-gradient(135deg, #ff2d95 0%, #7b61ff 100%);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --shadow-neon: 0 0 20px rgba(0, 255, 213, 0.3);
+  --shadow-neon-purple: 0 0 20px rgba(123, 97, 255, 0.3);
+  
+  /* Fonts */
+  --font-primary: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-secondary: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Mono', 'Segoe UI Mono', monospace;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  
+  /* تم روشن */
+  --bg-primary-light: #ffffff;
+  --bg-secondary-light: #f8fafc;
+  --bg-gradient-light: radial-gradient(circle at 20% 20%, rgba(123, 97, 255, 0.05) 0%, transparent 20%),
+                      radial-gradient(circle at 80% 80%, rgba(0, 119, 255, 0.03) 0%, transparent 20%),
+                      linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  --glass-light: rgba(255, 255, 255, 0.7);
+  --glass-border-light: rgba(0, 0, 0, 0.08);
+  --card-light: #ffffff;
+  --card-hover-light: #f1f5f9;
+  --text-primary-light: #1e293b;
+  --text-secondary-light: #475569;
+  --text-tertiary-light: #64748b;
+  
+  /* مقادیر پیش‌فرض (تم تاریک) */
+  --bg-primary: var(--bg-primary-dark);
+  --bg-secondary: var(--bg-secondary-dark);
+  --bg-gradient: var(--bg-gradient-dark);
+  --glass: var(--glass-dark);
+  --glass-border: var(--glass-border-dark);
+  --card: var(--card-dark);
+  --card-hover: var(--card-hover-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-tertiary: var(--text-tertiary-dark);
+}
+
+/* تم روشن */
+body.light-mode {
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-gradient: var(--bg-gradient-light);
+  --glass: var(--glass-light);
+  --glass-border: var(--glass-border-light);
+  --card: var(--card-light);
+  --card-hover: var(--card-hover-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-tertiary: var(--text-tertiary-light);
+}
+
+/* ==================== RESET & BASE ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  direction: rtl;
+  overflow-x: hidden;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(0, 255, 213, 0.3);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-secondary);
+}
+
+h1 {
+  font-size: 3.5rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 2.5rem;
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--space-xl);
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-bottom: var(--space-md);
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-primary);
+}
+
+/* ==================== LAYOUT & CONTAINERS ==================== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.section {
+  padding: var(--space-2xl) 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.section-header p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* ==================== HEADER & NAVIGATION ==================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 14, 23, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: var(--space-md) 0;
+  transition: all var(--transition-normal);
+}
+
+body.light-mode .header {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.header.scrolled {
+  padding: var(--space-sm) 0;
+  box-shadow: var(--shadow-md);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-secondary);
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.logo-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-full);
+  font-family: var(--font-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: var(--transition-normal);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-neon);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 255, 213, 0.3);
+}
+
+.btn-secondary {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--card-hover);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1.1rem;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(123, 97, 255, 0.1) 0%, transparent 70%);
+  filter: blur(60px);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 4rem;
+  margin-bottom: var(--space-lg);
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text p {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-xl);
+  color: var(--text-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.hero-stats {
+  display: flex;
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-label {
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+}
+
+/* ==================== PRODUCTS GRID ==================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.product-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-primary);
+}
+
+.product-badge {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  background: var(--gradient-secondary);
+  color: white;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.product-image {
+  height: 200px;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.1);
+}
+
+.product-content {
+  padding: var(--space-lg);
+}
+
+.product-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.price-current {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+}
+
+.price-original {
+  font-size: 1rem;
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.product-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* ==================== MODALS ==================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: var(--space-lg);
+}
+
+.modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-header {
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 10;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: var(--space-lg);
+}
+
+/* ==================== FORMS ==================== */
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-control {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 255, 213, 0.1);
+  background: var(--card);
+}
+
+.form-control::placeholder {
+  color: var(--text-tertiary);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+/* ==================== TICKET SYSTEM ==================== */
+.ticket-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.ticket-thread {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.ticket-message {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  max-width: 85%;
+  animation: slideUp 0.3s ease;
+}
+
+.ticket-message.user {
+  background: rgba(59, 130, 246, 0.1);
+  border-right: 3px solid var(--info);
+  margin-right: auto;
+}
+
+.ticket-message.admin {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid var(--success);
+  margin-left: auto;
+}
+
+.ticket-message-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+}
+
+.ticket-message-content {
+  line-height: 1.5;
+}
+
+.ticket-reply-form {
+  margin-top: var(--space-xl);
+}
+
+/* ==================== COUPONS ==================== */
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-lg);
+}
+
+.coupon-card {
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.1), rgba(0, 255, 213, 0.05));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.coupon-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.coupon-code {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.coupon-status {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.coupon-status.active {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+}
+
+.coupon-status.inactive {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger);
+}
+
+/* ==================== ADMIN PANEL ==================== */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--glass-border);
+  padding: var(--space-xl) var(--space-lg);
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.admin-nav-item {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.admin-nav-item:hover,
+.admin-nav-item.active {
+  background: var(--glass);
+  color: var(--text-primary);
+}
+
+.admin-nav-item.active {
+  border-right: 3px solid var(--accent-primary);
+}
+
+.admin-main {
+  padding: var(--space-xl);
+}
+
+.admin-section {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+/* ==================== DATA TABLES ==================== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-lg);
+}
+
+.data-table th {
+  background: var(--bg-secondary);
+  padding: var(--space-md);
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.data-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.data-table tr:hover {
+  background: var(--glass);
+}
+
+/* ==================== LOADING STATES ==================== */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--glass-border);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--glass) 25%, var(--card) 50%, var(--glass) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==================== NOTIFICATIONS ==================== */
+.notification {
+  position: fixed;
+  bottom: var(--space-xl);
+  left: var(--space-xl);
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 400px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  z-index: 3000;
+  animation: slideInLeft 0.3s ease;
+  transform: translateX(0);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.notification.hiding {
+  animation: slideOutLeft 0.3s ease;
+  transform: translateX(-100%);
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notification.success .notification-icon {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+}
+
+.notification.error .notification-icon {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger);
+}
+
+.notification.warning .notification-icon {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--warning);
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-title {
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.notification-message {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.notification-close:hover {
+  background: var(--glass);
+  color: var(--text-primary);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero-stats {
+    justify-content: center;
+  }
+  
+  .ticket-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    height: 100vh;
+    z-index: 1001;
+    transition: transform var(--transition-normal);
+  }
+  
+  .admin-sidebar.active {
+    transform: translateX(-250px);
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+  }
+  
+  .hero-text h1 {
+    font-size: 3rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .coupon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+  }
+  
+  .hero-stats {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient {
+  background: var(--gradient-primary);
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.shadow-neon {
+  box-shadow: 0 0 30px rgba(0, 255, 213, 0.3);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 213, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 255, 213, 0);
+  }
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+  padding: var(--space-2xl) 0;
+  margin-top: var(--space-2xl);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2xl);
+}
+
+.footer-section h4 {
+  margin-bottom: var(--space-lg);
+  font-size: 1.2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.footer-link:hover {
+  color: var(--accent-primary);
+}
+
+.footer-bottom {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--glass-border);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<!-- Particles Background -->
+<div id="particles-js" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-gamepad"></i>
+        </div>
+        <span class="logo-text">RexShop Elite</span>
+      </div>
+      
+      <nav class="nav">
+        <a href="#products" class="btn btn-secondary">
+          <i class="fas fa-gamepad"></i>
+          <span>محصولات</span>
+        </a>
+        <a href="#categories" class="btn btn-secondary">
+          <i class="fas fa-layer-group"></i>
+          <span>دسته‌بندی‌ها</span>
+        </a>
+        <button class="btn btn-secondary" onclick="openSupportModal()">
+          <i class="fas fa-headset"></i>
+          <span>پشتیبانی</span>
+        </button>
+        <button class="btn btn-primary cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span>سبد خرید</span>
+          <span class="cart-count-badge" id="cart-count">0</span>
+        </button>
+        <button class="btn btn-secondary" onclick="openAdminModal()">
+          <i class="fas fa-user-shield"></i>
+          <span>مدیریت</span>
+        </button>
+        <button class="btn btn-icon btn-secondary" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="slide-up">فروشگاه حرفه‌ای محصولات گیمینگ</h1>
+        <p class="fade-in">خرید امن، سریع و مطمئن محصولات دیجیتال با پشتیبانی ۲۴ ساعته و تضمین بهترین قیمت</p>
+        
+        <div class="hero-actions">
+          <button class="btn btn-lg btn-primary" onclick="scrollToProducts()">
+            <i class="fas fa-shopping-bag"></i>
+            <span>شروع خرید</span>
+          </button>
+          <button class="btn btn-lg btn-secondary" onclick="showActiveCoupons()">
+            <i class="fas fa-tag"></i>
+            <span>کدهای تخفیف</span>
+          </button>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="stat-item fade-in" style="animation-delay: 0.1s">
+            <div class="stat-number" id="total-products">0</div>
+            <div class="stat-label">محصول فعال</div>
+          </div>
+          <div class="stat-item fade-in" style="animation-delay: 0.2s">
+            <div class="stat-number" id="total-sales">0</div>
+            <div class="stat-label">فروش موفق</div>
+          </div>
+          <div class="stat-item fade-in" style="animation-delay: 0.3s">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">پشتیبانی</div>
+          </div>
+          <div class="stat-item fade-in" style="animation-delay: 0.4s">
+            <div class="stat-number" id="active-coupons-count">0</div>
+            <div class="stat-label">تخفیف فعال</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="card glass" style="padding: 0; overflow: hidden;">
+          <div style="background: var(--gradient-primary); padding: var(--space-lg); text-align: center;">
+            <h3 style="margin: 0; color: white;">🔥 محصولات ویژه</h3>
+          </div>
+          <div id="featured-products" style="padding: var(--space-lg);">
+            <!-- Featured products will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>دسته‌بندی محصولات</h2>
+      <p>محصولات ما را در دسته‌بندی‌های تخصصی گیمینگ کشف کنید</p>
+    </div>
+    
+    <div class="categories-grid" id="categories-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg);">
+      <!-- Categories will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="section" id="products" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      <h2>محصولات گیمینگ</h2>
+      <p>بهترین محصولات دیجیتال برای گیمرهای حرفه‌ای</p>
+    </div>
+    
+    <div class="products-filter" style="display: flex; gap: var(--space-md); margin-bottom: var(--space-xl); flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 300px;">
+        <input type="text" id="search-products" class="form-control" placeholder="جستجوی محصولات...">
+      </div>
+      <select id="sort-products" class="form-control" style="width: 200px;">
+        <option value="default">مرتب‌سازی</option>
+        <option value="price-low">قیمت: کم به زیاد</option>
+        <option value="price-high">قیمت: زیاد به کم</option>
+        <option value="discount">بیشترین تخفیف</option>
+        <option value="newest">جدیدترین</option>
+      </select>
+    </div>
+    
+    <div class="products-grid" id="products-grid">
+      <!-- Products will be loaded here -->
+    </div>
+    
+    <div style="text-align: center; margin-top: var(--space-2xl);">
+      <button class="btn btn-lg btn-secondary" onclick="loadMoreProducts()" id="load-more">
+        <i class="fas fa-spinner"></i>
+        <span>بارگیری بیشتر</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4>RexShop Elite</h4>
+        <p>فروشگاه تخصصی محصولات دیجیتال گیمینگ با استانداردهای جهانی</p>
+        <div style="display: flex; gap: var(--space-md); margin-top: var(--space-lg);">
+          <a href="#" class="btn btn-icon btn-secondary">
+            <i class="fab fa-telegram"></i>
+          </a>
+          <a href="#" class="btn btn-icon btn-secondary">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="btn btn-icon btn-secondary">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4>لینک‌های سریع</h4>
+        <div class="footer-links">
+          <a href="#products" class="footer-link">
+            <i class="fas fa-gamepad"></i>
+            <span>محصولات</span>
+          </a>
+          <a href="#categories" class="footer-link">
+            <i class="fas fa-layer-group"></i>
+            <span>دسته‌بندی‌ها</span>
+          </a>
+          <button class="footer-link" onclick="showActiveCoupons()" style="background: none; border: none; text-align: right;">
+            <i class="fas fa-tag"></i>
+            <span>تخفیف‌ها</span>
+          </button>
+          <button class="footer-link cart-btn" style="background: none; border: none; text-align: right;">
+            <i class="fas fa-shopping-cart"></i>
+            <span>سبد خرید</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4>پشتیبانی</h4>
+        <div class="footer-links">
+          <button class="footer-link" onclick="openSupportModal()" style="background: none; border: none; text-align: right;">
+            <i class="fas fa-headset"></i>
+            <span>سیستم تیکت</span>
+          </button>
+          <a href="tel:02112345678" class="footer-link">
+            <i class="fas fa-phone"></i>
+            <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+          </a>
+          <a href="mailto:support@rexshop.ir" class="footer-link">
+            <i class="fas fa-envelope"></i>
+            <span>support@rexshop.ir</span>
+          </a>
+          <div class="footer-link">
+            <i class="fas fa-clock"></i>
+            <span>پشتیبانی ۲۴ ساعته</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4>خبرنامه</h4>
+        <p>از جدیدترین تخفیف‌ها و محصولات با خبر شوید</p>
+        <div style="margin-top: var(--space-lg);">
+          <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید" style="margin-bottom: var(--space-sm);">
+          <button class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-paper-plane"></i>
+            <span>عضویت در خبرنامه</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© ۲۰۲۵ RexShop Elite. تمامی حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Modal -->
+<div class="modal-overlay" id="cart-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <i class="fas fa-shopping-cart"></i>
+        <span>سبد خرید</span>
+      </h3>
+      <button class="modal-close" onclick="closeCartModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="cart-empty" style="text-align: center; padding: var(--space-2xl); display: none;">
+        <div style="font-size: 4rem; margin-bottom: var(--space-lg); color: var(--text-tertiary);">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h4 style="margin-bottom: var(--space-md);">سبد خرید شما خالی است</h4>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">محصولات جذاب ما را ببینید و خریدتان را شروع کنید</p>
+        <button class="btn btn-primary" onclick="closeCartModal(); scrollToProducts();">
+          <i class="fas fa-shopping-bag"></i>
+          <span>مشاهده محصولات</span>
+        </button>
+      </div>
+      
+      <div id="cart-content" style="display: none;">
+        <div id="cart-items">
+          <!-- Cart items will be loaded here -->
+        </div>
+        
+        <div style="border-top: 1px solid var(--glass-border); padding-top: var(--space-lg); margin-top: var(--space-lg);">
+          <div class="form-group">
+            <input type="text" id="coupon-code-input" class="form-control" placeholder="کد تخفیف (اختیاری)">
+            <button class="btn btn-secondary" onclick="applyCoupon()" style="margin-top: var(--space-sm);">
+              <i class="fas fa-tag"></i>
+              <span>اعمال کد تخفیف</span>
+            </button>
+          </div>
+          
+          <div style="display: grid; gap: var(--space-sm); margin-bottom: var(--space-lg);">
+            <div style="display: flex; justify-content: space-between;">
+              <span>جمع اقلام:</span>
+              <span id="cart-subtotal">۰ تومان</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>تخفیف:</span>
+              <span id="cart-discount" style="color: var(--success);">۰ تومان</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 600; padding-top: var(--space-md); border-top: 1px solid var(--glass-border);">
+              <span>جمع کل:</span>
+              <span id="cart-total">۰ تومان</span>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: var(--space-md);">
+            <button class="btn btn-primary" style="flex: 1;" onclick="openCheckoutModal()">
+              <i class="fas fa-credit-card"></i>
+              <span>پرداخت</span>
+            </button>
+            <button class="btn btn-secondary" onclick="clearCart()">
+              <i class="fas fa-trash"></i>
+              <span>خالی کردن سبد</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal" style="max-width: 1200px;">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <i class="fas fa-user-shield"></i>
+        <span>پنل مدیریت</span>
+      </h3>
+      <button class="modal-close" onclick="closeAdminModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="admin-login" style="text-align: center; padding: var(--space-2xl);">
+        <div style="font-size: 4rem; margin-bottom: var(--space-lg); color: var(--accent-primary);">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h4 style="margin-bottom: var(--space-md);">ورود به پنل مدیریت</h4>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">برای دسترسی به پنل مدیریت، رمز عبور را وارد کنید</p>
+        
+        <div class="form-group" style="max-width: 400px; margin: 0 auto;">
+          <input type="password" id="admin-password" class="form-control" placeholder="رمز عبور مدیریت">
+          <button class="btn btn-primary" onclick="loginAdmin()" style="margin-top: var(--space-lg); width: 100%;">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>ورود</span>
+          </button>
+        </div>
+      </div>
+      
+      <div id="admin-panel" style="display: none;">
+        <div class="admin-layout">
+          <div class="admin-sidebar">
+            <div class="admin-nav">
+              <button class="admin-nav-item active" onclick="showAdminSection('products')">
+                <i class="fas fa-box"></i>
+                <span>مدیریت محصولات</span>
+              </button>
+              <button class="admin-nav-item" onclick="showAdminSection('coupons')">
+                <i class="fas fa-tag"></i>
+                <span>مدیریت کدهای تخفیف</span>
+              </button>
+              <button class="admin-nav-item" onclick="showAdminSection('tickets')">
+                <i class="fas fa-headset"></i>
+                <span>مدیریت تیکت‌ها</span>
+              </button>
+              <button class="admin-nav-item" onclick="showAdminSection('purchases')">
+                <i class="fas fa-shopping-bag"></i>
+                <span>تاریخچه خریدها</span>
+              </button>
+              <button class="admin-nav-item" onclick="showAdminSection('stats')">
+                <i class="fas fa-chart-bar"></i>
+                <span>آمار و گزارشات</span>
+              </button>
+              <button class="admin-nav-item" onclick="logoutAdmin()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>خروج از پنل</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="admin-main">
+            <div id="admin-products-section" class="admin-section">
+              <h4 style="margin-bottom: var(--space-xl);">
+                <i class="fas fa-box"></i>
+                <span>مدیریت محصولات</span>
+              </h4>
+              
+              <form id="product-form" style="margin-bottom: var(--space-2xl);">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">عنوان محصول</label>
+                    <input type="text" id="product-title" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">قیمت (تومان)</label>
+                    <input type="number" id="product-price" class="form-control" required>
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">دسته‌بندی</label>
+                    <select id="product-category" class="form-control">
+                      <option value="Minecraft">Minecraft</option>
+                      <option value="Discord">Discord</option>
+                      <option value="Telegram">Telegram</option>
+                      <option value="VPN">VPN</option>
+                      <option value="Windows">Windows</option>
+                      <option value="نرم‌افزار">نرم‌افزار</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">درصد تخفیف (۰-۱۰۰)</label>
+                    <input type="number" id="product-discount" class="form-control" min="0" max="100" value="0">
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">موجودی</label>
+                    <input type="number" id="product-stock" class="form-control" min="0" value="10">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">آدرس تصویر (URL)</label>
+                    <input type="text" id="product-image" class="form-control" placeholder="https://example.com/image.jpg">
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">توضیحات محصول</label>
+                  <textarea id="product-description" class="form-control" rows="4"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: var(--space-md);">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    <span>افزودن محصول</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" onclick="clearProductForm()">
+                    <i class="fas fa-times"></i>
+                    <span>پاک کردن فرم</span>
+                  </button>
+                </div>
+              </form>
+              
+              <h5 style="margin-bottom: var(--space-lg);">لیست محصولات</h5>
+              <div id="admin-products-list" style="max-height: 400px; overflow-y: auto;">
+                <!-- Admin products list will be loaded here -->
+              </div>
+            </div>
+            
+            <div id="admin-coupons-section" class="admin-section" style="display: none;">
+              <h4 style="margin-bottom: var(--space-xl);">
+                <i class="fas fa-tag"></i>
+                <span>مدیریت کدهای تخفیف</span>
+              </h4>
+              
+              <form id="coupon-form" style="margin-bottom: var(--space-2xl);">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">کد تخفیف</label>
+                    <input type="text" id="coupon-code" class="form-control" required placeholder="مثال: WELCOME20">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">درصد تخفیف</label>
+                    <input type="number" id="coupon-discount" class="form-control" required min="1" max="100" placeholder="مثال: 20">
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">تاریخ انقضا</label>
+                    <input type="date" id="coupon-expiry" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">حداکثر تعداد استفاده</label>
+                    <input type="number" id="coupon-max-uses" class="form-control" min="1" placeholder="خالی = نامحدود">
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">توضیحات</label>
+                  <textarea id="coupon-description" class="form-control" rows="3" placeholder="توضیحات کد تخفیف"></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label style="display: flex; align-items: center; gap: var(--space-sm); cursor: pointer;">
+                    <input type="checkbox" id="coupon-visible" checked>
+                    <span>نمایش این کد تخفیف به کاربران</span>
+                  </label>
+                </div>
+                
+                <div style="display: flex; gap: var(--space-md);">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    <span>افزودن کد تخفیف</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" onclick="clearCouponForm()">
+                    <i class="fas fa-times"></i>
+                    <span>پاک کردن فرم</span>
+                  </button>
+                </div>
+              </form>
+              
+              <h5 style="margin-bottom: var(--space-lg);">لیست کدهای تخفیف</h5>
+              <div id="admin-coupons-list" style="max-height: 400px; overflow-y: auto;">
+                <!-- Admin coupons list will be loaded here -->
+              </div>
+            </div>
+            
+            <div id="admin-tickets-section" class="admin-section" style="display: none;">
+              <h4 style="margin-bottom: var(--space-xl);">
+                <i class="fas fa-headset"></i>
+                <span>مدیریت تیکت‌ها</span>
+              </h4>
+              
+              <div id="admin-tickets-list">
+                <!-- Admin tickets list will be loaded here -->
+              </div>
+            </div>
+            
+            <div id="admin-purchases-section" class="admin-section" style="display: none;">
+              <h4 style="margin-bottom: var(--space-xl);">
+                <i class="fas fa-shopping-bag"></i>
+                <span>تاریخچه خریدها</span>
+              </h4>
+              
+              <div id="admin-purchases-list">
+                <!-- Admin purchases list will be loaded here -->
+              </div>
+            </div>
+            
+            <div id="admin-stats-section" class="admin-section" style="display: none;">
+              <h4 style="margin-bottom: var(--space-xl);">
+                <i class="fas fa-chart-bar"></i>
+                <span>آمار و گزارشات</span>
+              </h4>
+              
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-lg);">
+                <div class="card">
+                  <div class="stat-number" id="admin-total-products">0</div>
+                  <div class="stat-label">تعداد محصولات</div>
+                </div>
+                <div class="card">
+                  <div class="stat-number" id="admin-total-sales">0</div>
+                  <div class="stat-label">تعداد فروش</div>
+                </div>
+                <div class="card">
+                  <div class="stat-number" id="admin-total-revenue">0 تومان</div>
+                  <div class="stat-label">درآمد کل</div>
+                </div>
+                <div class="card">
+                  <div class="stat-number" id="admin-active-tickets">0</div>
+                  <div class="stat-label">تیکت‌های فعال</div>
+                </div>
+              </div>
+              
+              <div style="margin-top: var(--space-2xl);">
+                <button class="btn btn-secondary" onclick="exportData()">
+                  <i class="fas fa-download"></i>
+                  <span>خروجی JSON از تمام داده‌ها</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Support Modal -->
+<div class="modal-overlay" id="support-modal">
+  <div class="modal" style="max-width: 1000px;">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <i class="fas fa-headset"></i>
+        <span>سیستم پشتیبانی</span>
+      </h3>
+      <button class="modal-close" onclick="closeSupportModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ticket-container">
+        <div class="ticket-form-section">
+          <h4 style="margin-bottom: var(--space-lg);">ارسال تیکت جدید</h4>
+          
+          <form id="new-ticket-form">
+            <div class="form-group">
+              <label class="form-label">موضوع</label>
+              <input type="text" id="ticket-subject" class="form-control" required placeholder="مثال: مشکل در خرید محصول">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">دسته‌بندی</label>
+              <select id="ticket-category" class="form-control">
+                <option value="technical">پشتیبانی فنی</option>
+                <option value="financial">پشتیبانی مالی</option>
+                <option value="product">مشکل محصول</option>
+                <option value="general">سوال عمومی</option>
+                <option value="suggestion">پیشنهاد</option>
+                <option value="complaint">شکایت</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">پیام شما</label>
+              <textarea id="ticket-message" class="form-control" rows="6" required placeholder="پیام خود را با جزئیات کامل بنویسید..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fas fa-paper-plane"></i>
+              <span>ارسال تیکت</span>
+            </button>
+          </form>
+        </div>
+        
+        <div class="ticket-history-section">
+          <h4 style="margin-bottom: var(--space-lg);">تاریخچه تیکت‌ها</h4>
+          
+          <div id="tickets-list" style="max-height: 400px; overflow-y: auto;">
+            <!-- User tickets will be loaded here -->
+          </div>
+        </div>
+      </div>
+      
+      <div id="ticket-thread" style="display: none; margin-top: var(--space-2xl);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+          <h4 id="ticket-thread-title"></h4>
+          <button class="btn btn-secondary btn-sm" onclick="closeTicketThread()">
+            <i class="fas fa-times"></i>
+            <span>بستن</span>
+          </button>
+        </div>
+        
+        <div class="ticket-thread" id="ticket-messages">
+          <!-- Ticket messages will be loaded here -->
+        </div>
+        
+        <div class="ticket-reply-form" id="ticket-reply-form">
+          <div class="form-group">
+            <textarea id="ticket-reply-message" class="form-control" rows="3" placeholder="پاسخ خود را بنویسید..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="sendTicketReply()">
+            <i class="fas fa-paper-plane"></i>
+            <span>ارسال پاسخ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <i class="fas fa-credit-card"></i>
+        <span>پرداخت امن</span>
+      </h3>
+      <button class="modal-close" onclick="closeCheckoutModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">نام</label>
+            <input type="text" id="checkout-first-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">نام خانوادگی</label>
+            <input type="text" id="checkout-last-name" class="form-control" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">شماره موبایل</label>
+            <input type="tel" id="checkout-phone" class="form-control" required placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ایمیل</label>
+            <input type="email" id="checkout-email" class="form-control" required placeholder="example@domain.com">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">توضیحات اضافی (اختیاری)</label>
+          <textarea id="checkout-notes" class="form-control" rows="3" placeholder="توضیحات یا درخواست‌های خاص..."></textarea>
+        </div>
+        
+        <div class="card" style="margin-bottom: var(--space-xl);">
+          <div style="padding: var(--space-lg);">
+            <h5 style="margin-bottom: var(--space-md);">
+              <i class="fas fa-credit-card"></i>
+              <span>اطلاعات پرداخت</span>
+            </h5>
+            
+            <div style="background: var(--bg-secondary); padding: var(--space-lg); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+                <span style="font-weight: 600;">شماره کارت:</span>
+                <span style="font-family: var(--font-mono); font-size: 1.1rem;">۶۰۳۷-۶۹۷۵-۹۶۴۸-۲۲۹۶</span>
+              </div>
+              <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                بانک: ملی - به نام: فروشگاه RexShop
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="copyCardNumber()" style="flex: 1;">
+                <i class="fas fa-copy"></i>
+                <span>کپی شماره کارت</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="openPaymentGuide()" style="flex: 1;">
+                <i class="fas fa-question-circle"></i>
+                <span>راهنمای پرداخت</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">آپلود تصویر رسید پرداخت</label>
+          <input type="file" id="receipt-image" class="form-control" accept="image/*" required>
+          <div style="color: var(--text-tertiary); font-size: 0.9rem; margin-top: var(--space-xs);">
+            پس از واریز مبلغ، تصویر رسید بانکی را آپلود کنید
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: var(--space-lg); font-size: 1.1rem;">
+          <i class="fas fa-check-circle"></i>
+          <span>تایید و ثبت سفارش</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Coupons Modal -->
+<div class="modal-overlay" id="coupons-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <i class="fas fa-tag"></i>
+        <span>کدهای تخفیف فعال</span>
+      </h3>
+      <button class="modal-close" onclick="closeCouponsModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="coupons-list" class="coupon-grid">
+        <!-- Active coupons will be loaded here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Notification Container -->
+<div id="notification-container" style="position: fixed; bottom: var(--space-xl); left: var(--space-xl); z-index: 3000;"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+// ==================== CONFIGURATION ====================
+const CONFIG = {
+  ADMIN_PASSWORD: "RexShop2025@Admin",
+  CARD_NUMBER: "6037-6975-9648-2296",
+  SITE_NAME: "RexShop Elite",
+  VERSION: "2.0.0",
+  
+  DEFAULT_PRODUCTS: [
+    {
+      id: 'p1',
+      title: 'اکانت Minecraft Premium',
+      price: 180000,
+      category: 'Minecraft',
+      description: 'اکانت پریمیوم اورجینال ماینکرفت با گارانتی مادام‌العمر',
+      discount: 20,
+      stock: 15,
+      image: '',
+      featured: true,
+      createdAt: '2025-01-15'
+    },
+    {
+      id: 'p2',
+      title: 'Discord Nitro 1 Month',
+      price: 320000,
+      category: 'Discord',
+      description: 'نیترو یک ماهه با تمام قابلیت‌ها + بوت اختصاصی',
+      discount: 15,
+      stock: 8,
+      image: '',
+      featured: true,
+      createdAt: '2025-01-20'
+    },
+    {
+      id: 'p3',
+      title: 'Telegram Premium',
+      price: 280000,
+      category: 'Telegram',
+      description: 'اکانت پریمیوم تلگرام + اکانت ممبرگیری حرفه‌ای',
+      discount: 10,
+      stock: 25,
+      image: '',
+      featured: false,
+      createdAt: '2025-02-05'
+    },
+    {
+      id: 'p4',
+      title: 'VPN Pro Lifetime',
+      price: 590000,
+      category: 'VPN',
+      description: 'فول درایو با سرعت بالا و پشتیبانی ۲۴ ساعته',
+      discount: 30,
+      stock: 12,
+      image: '',
+      featured: true,
+      createdAt: '2025-02-10'
+    },
+    {
+      id: 'p5',
+      title: 'Windows 11 Pro Key',
+      price: 350000,
+      category: 'Windows',
+      description: 'لایسنس اورجینال ویندوز ۱۱ پرو فعال‌سازی آنلاین',
+      discount: 5,
+      stock: 40,
+      image: '',
+      featured: false,
+      createdAt: '2025-02-15'
+    },
+    {
+      id: 'p6',
+      title: 'Adobe CC 2024 All Apps',
+      price: 1250000,
+      category: 'نرم‌افزار',
+      description: 'کامل مجموعه ادوبی ۲۰۲۴ با آپدیت دائمی',
+      discount: 25,
+      stock: 6,
+      image: '',
+      featured: true,
+      createdAt: '2025-02-20'
+    }
+  ],
+  
+  DEFAULT_COUPONS: [
+    {
+      id: 'c1',
+      code: 'WELCOME15',
+      discount: 15,
+      description: 'تخفیف ویژه کاربران جدید',
+      expiry: '2025-12-31',
+      maxUses: 100,
+      usedCount: 0,
+      visible: true,
+      active: true,
+      createdAt: '2025-01-01'
+    },
+    {
+      id: 'c2',
+      code: 'GAMER20',
+      discount: 20,
+      description: 'تخفیف ویژه گیمرها',
+      expiry: '2025-06-30',
+      maxUses: 50,
+      usedCount: 0,
+      visible: true,
+      active: true,
+      createdAt: '2025-01-15'
+    },
+    {
+      id: 'c3',
+      code: 'SUMMER25',
+      discount: 25,
+      description: 'تخفیف تابستانی',
+      expiry: '2025-09-01',
+      maxUses: 30,
+      usedCount: 0,
+      visible: false, // مخفی - فقط با لینک مستقیم
+      active: true,
+      createdAt: '2025-02-01'
+    }
+  ]
+};
+
+// ==================== STATE MANAGEMENT ====================
+class StateManager {
+  constructor() {
+    this.products = this.load('products', CONFIG.DEFAULT_PRODUCTS);
+    this.cart = this.load('cart', []);
+    this.purchases = this.load('purchases', []);
+    this.coupons = this.load('coupons', CONFIG.DEFAULT_COUPONS);
+    this.tickets = this.load('tickets', []);
+    this.activeCoupon = this.load('activeCoupon', null);
+    this.adminLoggedIn = false;
+    this.productsDisplayCount = 6;
+    this.currentAdminSection = 'products';
+  }
+  
+  load(key, defaultValue) {
+    try {
+      const item = localStorage.getItem(`rexshop_${key}`);
+      return item ? JSON.parse(item) : defaultValue;
+    } catch (e) {
+      console.error(`Error loading ${key}:`, e);
+      return defaultValue;
+    }
+  }
+  
+  save(key, value) {
+    try {
+      localStorage.setItem(`rexshop_${key}`, JSON.stringify(value));
+    } catch (e) {
+      console.error(`Error saving ${key}:`, e);
+    }
+  }
+  
+  updateState(key, value) {
+    this[key] = value;
+    this.save(key, value);
+  }
+}
+
+const state = new StateManager();
+
+// ==================== UTILITIES ====================
+class Utils {
+  static formatToman(amount) {
+    return new Intl.NumberFormat('fa-IR').format(amount) + ' تومان';
+  }
+  
+  static generateId(prefix) {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  }
+  
+  static formatDate(dateString) {
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('fa-IR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(date);
+  }
+  
+  static debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  }
+  
+  static copyToClipboard(text) {
+    return navigator.clipboard.writeText(text);
+  }
+}
+
+// ==================== NOTIFICATION SYSTEM ====================
+class NotificationSystem {
+  static show(type, title, message, duration = 5000) {
+    const container = document.getElementById('notification-container');
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    const icons = {
+      success: 'check-circle',
+      error: 'exclamation-circle',
+      warning: 'exclamation-triangle',
+      info: 'info-circle'
+    };
+    
+    notification.innerHTML = `
+      <div class="notification-icon">
+        <i class="fas fa-${icons[type] || 'info-circle'}"></i>
+      </div>
+      <div class="notification-content">
+        <div class="notification-title">${title}</div>
+        <div class="notification-message">${message}</div>
+      </div>
+      <button class="notification-close">
+        <i class="fas fa-times"></i>
+      </button>
+    `;
+    
+    container.appendChild(notification);
+    
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.addEventListener('click', () => this.remove(notification));
+    
+    if (duration > 0) {
+      setTimeout(() => this.remove(notification), duration);
+    }
+    
+    return notification;
+  }
+  
+  static remove(notification) {
+    notification.classList.add('hiding');
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 300);
+  }
+  
+  static success(title, message, duration) {
+    return this.show('success', title, message, duration);
+  }
+  
+  static error(title, message, duration) {
+    return this.show('error', title, message, duration);
+  }
+  
+  static warning(title, message, duration) {
+    return this.show('warning', title, message, duration);
+  }
+  
+  static info(title, message, duration) {
+    return this.show('info', title, message, duration);
+  }
+}
+
+// ==================== PRODUCT MANAGEMENT ====================
+class ProductManager {
+  static getAll() {
+    return state.products;
+  }
+  
+  static getById(id) {
+    return state.products.find(p => p.id === id);
+  }
+  
+  static getByCategory(category) {
+    return state.products.filter(p => p.category === category);
+  }
+  
+  static getFeatured() {
+    return state.products.filter(p => p.featured).slice(0, 3);
+  }
+  
+  static add(product) {
+    const newProduct = {
+      id: Utils.generateId('prod'),
+      createdAt: new Date().toISOString(),
+      ...product
+    };
+    
+    state.products.unshift(newProduct);
+    state.updateState('products', state.products);
+    NotificationSystem.success('موفقیت', 'محصول جدید با موفقیت اضافه شد');
+    return newProduct;
+  }
+  
+  static update(id, updates) {
+    const index = state.products.findIndex(p => p.id === id);
+    if (index !== -1) {
+      state.products[index] = { ...state.products[index], ...updates };
+      state.updateState('products', state.products);
+      NotificationSystem.success('موفقیت', 'محصول با موفقیت به‌روزرسانی شد');
+      return state.products[index];
+    }
+    return null;
+  }
+  
+  static delete(id) {
+    state.products = state.products.filter(p => p.id !== id);
+    state.updateState('products', state.products);
+    NotificationSystem.success('موفقیت', 'محصول با موفقیت حذف شد');
+  }
+  
+  static search(query) {
+    const searchTerm = query.toLowerCase();
+    return state.products.filter(product =>
+      product.title.toLowerCase().includes(searchTerm) ||
+      product.category.toLowerCase().includes(searchTerm) ||
+      product.description.toLowerCase().includes(searchTerm)
+    );
+  }
+  
+  static sort(products, sortBy) {
+    const sorted = [...products];
+    
+    switch (sortBy) {
+      case 'price-low':
+        sorted.sort((a, b) => {
+          const priceA = a.price * (100 - (a.discount || 0)) / 100;
+          const priceB = b.price * (100 - (b.discount || 0)) / 100;
+          return priceA - priceB;
+        });
+        break;
+      case 'price-high':
+        sorted.sort((a, b) => {
+          const priceA = a.price * (100 - (a.discount || 0)) / 100;
+          const priceB = b.price * (100 - (b.discount || 0)) / 100;
+          return priceB - priceA;
+        });
+        break;
+      case 'discount':
+        sorted.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+        break;
+      case 'newest':
+        sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        break;
+    }
+    
+    return sorted;
+  }
+}
+
+// ==================== CART MANAGEMENT ====================
+class CartManager {
+  static get() {
+    return state.cart;
+  }
+  
+  static add(productId, quantity = 1) {
+    const product = ProductManager.getById(productId);
+    if (!product) {
+      NotificationSystem.error('خطا', 'محصول یافت نشد');
+      return;
+    }
+    
+    if (product.stock < quantity) {
+      NotificationSystem.error('خطا', 'موجودی محصول کافی نیست');
+      return;
+    }
+    
+    const existingIndex = state.cart.findIndex(item => item.productId === productId);
+    
+    if (existingIndex !== -1) {
+      state.cart[existingIndex].quantity += quantity;
+    } else {
+      state.cart.push({
+        id: Utils.generateId('cart'),
+        productId,
+        quantity,
+        addedAt: new Date().toISOString()
+      });
+    }
+    
+    state.updateState('cart', state.cart);
+    NotificationSystem.success('موفقیت', `"${product.title}" به سبد خرید اضافه شد`);
+    this.updateCartUI();
+  }
+  
+  static update(productId, quantity) {
+    const index = state.cart.findIndex(item => item.productId === productId);
+    
+    if (index !== -1) {
+      if (quantity <= 0) {
+        state.cart.splice(index, 1);
+      } else {
+        state.cart[index].quantity = quantity;
+      }
+      
+      state.updateState('cart', state.cart);
+      this.updateCartUI();
+    }
+  }
+  
+  static remove(productId) {
+    state.cart = state.cart.filter(item => item.productId !== productId);
+    state.updateState('cart', state.cart);
+    this.updateCartUI();
+    NotificationSystem.success('موفقیت', 'محصول از سبد خرید حذف شد');
+  }
+  
+  static clear() {
+    state.cart = [];
+    state.updateState('cart', state.cart);
+    state.activeCoupon = null;
+    state.updateState('activeCoupon', null);
+    this.updateCartUI();
+    NotificationSystem.success('موفقیت', 'سبد خرید خالی شد');
+  }
+  
+  static getTotal() {
+    let subtotal = 0;
+    let discount = 0;
+    
+    state.cart.forEach(item => {
+      const product = ProductManager.getById(item.productId);
+      if (product) {
+        const price = product.price * (100 - (product.discount || 0)) / 100;
+        subtotal += price * item.quantity;
+      }
+    });
+    
+    if (state.activeCoupon) {
+      const coupon = CouponManager.getById(state.activeCoupon.id);
+      if (coupon && CouponManager.isValid(coupon)) {
+        discount = subtotal * coupon.discount / 100;
+      }
+    }
+    
+    return {
+      subtotal,
+      discount,
+      total: subtotal - discount
+    };
+  }
+  
+  static updateCartUI() {
+    const cartCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cart-count').textContent = cartCount;
+    
+    if (window.updateCartModal) {
+      window.updateCartModal();
+    }
+  }
+}
+
+// ==================== COUPON MANAGEMENT ====================
+class CouponManager {
+  static getAll() {
+    return state.coupons;
+  }
+  
+  static getById(id) {
+    return state.coupons.find(c => c.id === id);
+  }
+  
+  static getByCode(code) {
+    return state.coupons.find(c => c.code.toUpperCase() === code.toUpperCase());
+  }
+  
+  static getVisible() {
+    return state.coupons.filter(c => c.visible && c.active);
+  }
+  
+  static add(coupon) {
+    if (this.getByCode(coupon.code)) {
+      NotificationSystem.error('خطا', 'این کد تخفیف قبلاً ثبت شده است');
+      return null;
+    }
+    
+    const newCoupon = {
+      id: Utils.generateId('coupon'),
+      createdAt: new Date().toISOString(),
+      usedCount: 0,
+      active: true,
+      ...coupon
+    };
+    
+    state.coupons.push(newCoupon);
+    state.updateState('coupons', state.coupons);
+    NotificationSystem.success('موفقیت', 'کد تخفیف با موفقیت اضافه شد');
+    return newCoupon;
+  }
+  
+  static update(id, updates) {
+    const index = state.coupons.findIndex(c => c.id === id);
+    if (index !== -1) {
+      state.coupons[index] = { ...state.coupons[index], ...updates };
+      state.updateState('coupons', state.coupons);
+      NotificationSystem.success('موفقیت', 'کد تخفیف با موفقیت به‌روزرسانی شد');
+      return state.coupons[index];
+    }
+    return null;
+  }
+  
+  static delete(id) {
+    state.coupons = state.coupons.filter(c => c.id !== id);
+    state.updateState('coupons', state.coupons);
+    NotificationSystem.success('موفقیت', 'کد تخفیف با موفقیت حذف شد');
+  }
+  
+  static isValid(coupon) {
+    if (!coupon.active) return false;
+    if (coupon.maxUses && coupon.usedCount >= coupon.maxUses) return false;
+    if (coupon.expiry && new Date(coupon.expiry) < new Date()) return false;
+    return true;
+  }
+  
+  static apply(code) {
+    const coupon = this.getByCode(code);
+    
+    if (!coupon) {
+      NotificationSystem.error('خطا', 'کد تخفیف نامعتبر است');
+      return false;
+    }
+    
+    if (!this.isValid(coupon)) {
+      NotificationSystem.error('خطا', 'کد تخفیف منقضی یا غیرفعال شده است');
+      return false;
+    }
+    
+    state.activeCoupon = {
+      id: coupon.id,
+      code: coupon.code,
+      discount: coupon.discount
+    };
+    
+    state.updateState('activeCoupon', state.activeCoupon);
+    NotificationSystem.success('موفقیت', `کد تخفیف ${coupon.discount}% اعمال شد`);
+    return true;
+  }
+  
+  static remove() {
+    state.activeCoupon = null;
+    state.updateState('activeCoupon', null);
+    NotificationSystem.success('موفقیت', 'کد تخفیف حذف شد');
+  }
+  
+  static use(couponId) {
+    const coupon = this.getById(couponId);
+    if (coupon) {
+      coupon.usedCount = (coupon.usedCount || 0) + 1;
+      state.updateState('coupons', state.coupons);
+    }
+  }
+}
+
+// ==================== TICKET MANAGEMENT ====================
+class TicketManager {
+  static getAll() {
+    return state.tickets;
+  }
+  
+  static getById(id) {
+    return state.tickets.find(t => t.id === id);
+  }
+  
+  static getUserTickets() {
+    return state.tickets.filter(t => !t.isAdmin).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  }
+  
+  static create(ticketData) {
+    const newTicket = {
+      id: Utils.generateId('ticket'),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      status: 'open',
+      messages: [],
+      isAdmin: false,
+      ...ticketData
+    };
+    
+    state.tickets.push(newTicket);
+    state.updateState('tickets', state.tickets);
+    NotificationSystem.success('موفقیت', 'تیکت شما با موفقیت ایجاد شد');
+    return newTicket;
+  }
+  
+  static addMessage(ticketId, message, isAdmin = false) {
+    const ticket = this.getById(ticketId);
+    if (!ticket) return null;
+    
+    const newMessage = {
+      id: Utils.generateId('msg'),
+      content: message,
+      sender: isAdmin ? 'admin' : 'user',
+      timestamp: new Date().toISOString()
+    };
+    
+    ticket.messages.push(newMessage);
+    ticket.updatedAt = new Date().toISOString();
+    ticket.status = isAdmin ? 'replied' : 'waiting';
+    
+    state.updateState('tickets', state.tickets);
+    return newMessage;
+  }
+  
+  static updateStatus(ticketId, status) {
+    const ticket = this.getById(ticketId);
+    if (ticket) {
+      ticket.status = status;
+      ticket.updatedAt = new Date().toISOString();
+      state.updateState('tickets', state.tickets);
+    }
+  }
+}
+
+// ==================== PURCHASE MANAGEMENT ====================
+class PurchaseManager {
+  static getAll() {
+    return state.purchases;
+  }
+  
+  static create(purchaseData) {
+    const newPurchase = {
+      id: Utils.generateId('purchase'),
+      createdAt: new Date().toISOString(),
+      status: 'pending',
+      ...purchaseData
+    };
+    
+    state.purchases.unshift(newPurchase);
+    state.updateState('purchases', state.purchases);
+    
+    // Update product stocks
+    purchaseData.items.forEach(item => {
+      const product = ProductManager.getById(item.productId);
+      if (product) {
+        ProductManager.update(product.id, {
+          stock: Math.max(0, product.stock - item.quantity)
+        });
+      }
+    });
+    
+    // Use coupon if applied
+    if (purchaseData.coupon) {
+      CouponManager.use(purchaseData.coupon.id);
+    }
+    
+    // Clear cart
+    CartManager.clear();
+    
+    NotificationSystem.success('موفقیت', 'سفارش شما با موفقیت ثبت شد');
+    return newPurchase;
+  }
+  
+  static updateStatus(purchaseId, status) {
+    const purchase = state.purchases.find(p => p.id === purchaseId);
+    if (purchase) {
+      purchase.status = status;
+      purchase.updatedAt = new Date().toISOString();
+      state.updateState('purchases', state.purchases);
+    }
+  }
+  
+  static getStats() {
+    const totalRevenue = state.purchases.reduce((sum, p) => sum + p.total, 0);
+    const totalSales = state.purchases.length;
+    const pendingPurchases = state.purchases.filter(p => p.status === 'pending').length;
+    
+    return {
+      totalRevenue,
+      totalSales,
+      pendingPurchases,
+      averageOrderValue: totalSales > 0 ? totalRevenue / totalSales : 0
+    };
+  }
+}
+
+// ==================== UI RENDERERS ====================
+class UIRenderer {
+  static renderProducts(products, containerId, showAll = false) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    const productsToShow = showAll ? products : products.slice(0, state.productsDisplayCount);
+    
+    container.innerHTML = productsToShow.map(product => {
+      const finalPrice = product.price * (100 - (product.discount || 0)) / 100;
+      
+      return `
+        <div class="product-card" data-id="${product.id}">
+          ${product.discount ? `<div class="product-badge">${product.discount}% تخفیف</div>` : ''}
+          ${product.featured ? `<div class="product-badge" style="left: auto; right: var(--space-md); background: var(--gradient-secondary);">ویژه</div>` : ''}
+          
+          <div class="product-image">
+            ${product.image ? 
+              `<img src="${product.image}" alt="${product.title}">` :
+              `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-tertiary);">
+                <i class="fas fa-box" style="font-size: 3rem;"></i>
+              </div>`
+            }
+          </div>
+          
+          <div class="product-content">
+            <div class="product-title">${product.title}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: var(--space-md);">
+              ${product.category} • موجودی: ${product.stock}
+            </div>
+            
+            <div class="product-price">
+              <div class="price-current">${Utils.formatToman(finalPrice)}</div>
+              ${product.discount ? 
+                `<div class="price-original">${Utils.formatToman(product.price)}</div>` : 
+                ''
+              }
+            </div>
+            
+            <div class="product-actions">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('${product.id}')" ${product.stock === 0 ? 'disabled' : ''}>
+                <i class="fas fa-cart-plus"></i>
+                <span>افزودن به سبد</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="viewProductDetails('${product.id}')">
+                <i class="fas fa-eye"></i>
+                <span>مشاهده</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    if (!showAll && products.length > state.productsDisplayCount) {
+      document.getElementById('load-more').style.display = 'flex';
+    } else {
+      document.getElementById('load-more').style.display = 'none';
+    }
+  }
+  
+  static renderFeaturedProducts() {
+    const featured = ProductManager.getFeatured();
+    const container = document.getElementById('featured-products');
+    
+    if (!container || featured.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: var(--space-xl); color: var(--text-tertiary);">
+          <i class="fas fa-star" style="font-size: 3rem; margin-bottom: var(--space-md);"></i>
+          <p>در حال حاضر محصول ویژه‌ای وجود ندارد</p>
+        </div>
+      `;
+      return;
+    }
+    
+    container.innerHTML = featured.map(product => {
+      const finalPrice = product.price * (100 - (product.discount || 0)) / 100;
+      
+      return `
+        <div style="display: flex; gap: var(--space-md); padding: var(--space-md); border-bottom: 1px solid var(--glass-border);">
+          <div style="width: 60px; height: 60px; background: var(--bg-secondary); border-radius: var(--radius-md); 
+                     display: flex; align-items: center; justify-content: center; color: var(--text-tertiary);">
+            <i class="fas fa-box"></i>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-weight: 600; margin-bottom: var(--space-xs);">${product.title}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span style="color: var(--accent-primary); font-weight: 600;">${Utils.formatToman(finalPrice)}</span>
+                ${product.discount ? 
+                  `<span style="color: var(--text-tertiary); text-decoration: line-through; font-size: 0.9rem; margin-right: var(--space-xs);">
+                    ${Utils.formatToman(product.price)}
+                  </span>` : 
+                  ''
+                }
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="addToCart('${product.id}')">
+                <i class="fas fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderCategories() {
+    const products = ProductManager.getAll();
+    const categories = [...new Set(products.map(p => p.category))];
+    const container = document.getElementById('categories-list');
+    
+    container.innerHTML = categories.map(category => {
+      const categoryProducts = ProductManager.getByCategory(category);
+      
+      return `
+        <div class="card" style="text-align: center; cursor: pointer;" onclick="filterByCategory('${category}')">
+          <div style="font-size: 3rem; margin-bottom: var(--space-md); color: var(--accent-primary);">
+            <i class="fas fa-gamepad"></i>
+          </div>
+          <h4 style="margin-bottom: var(--space-sm);">${category}</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            ${categoryProducts.length} محصول
+          </p>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderCart() {
+    const cart = CartManager.get();
+    const cartContainer = document.getElementById('cart-content');
+    const emptyContainer = document.getElementById('cart-empty');
+    const itemsContainer = document.getElementById('cart-items');
+    
+    if (cart.length === 0) {
+      cartContainer.style.display = 'none';
+      emptyContainer.style.display = 'block';
+      return;
+    }
+    
+    cartContainer.style.display = 'block';
+    emptyContainer.style.display = 'none';
+    
+    itemsContainer.innerHTML = cart.map(item => {
+      const product = ProductManager.getById(item.productId);
+      if (!product) return '';
+      
+      const finalPrice = product.price * (100 - (product.discount || 0)) / 100;
+      const total = finalPrice * item.quantity;
+      
+      return `
+        <div style="display: flex; gap: var(--space-md); padding: var(--space-md); border-bottom: 1px solid var(--glass-border);">
+          <div style="width: 80px; height: 80px; background: var(--bg-secondary); border-radius: var(--radius-md); 
+                     display: flex; align-items: center; justify-content: center; color: var(--text-tertiary);">
+            <i class="fas fa-box" style="font-size: 2rem;"></i>
+          </div>
+          
+          <div style="flex: 1;">
+            <div style="font-weight: 600; margin-bottom: var(--space-xs);">${product.title}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: var(--space-sm);">
+              ${Utils.formatToman(finalPrice)}
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <button class="btn btn-sm btn-secondary" onclick="updateCartQuantity('${product.id}', ${item.quantity - 1})">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span style="min-width: 40px; text-align: center; font-weight: 600;">${item.quantity}</span>
+                <button class="btn btn-sm btn-secondary" onclick="updateCartQuantity('${product.id}', ${item.quantity + 1})" ${product.stock <= item.quantity ? 'disabled' : ''}>
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              
+              <div>
+                <span style="font-weight: 600; color: var(--accent-primary);">${Utils.formatToman(total)}</span>
+                <button class="btn btn-sm btn-secondary" onclick="removeFromCart('${product.id}')" style="margin-right: var(--space-md);">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    const totals = CartManager.getTotal();
+    document.getElementById('cart-subtotal').textContent = Utils.formatToman(totals.subtotal);
+    document.getElementById('cart-discount').textContent = Utils.formatToman(totals.discount);
+    document.getElementById('cart-total').textContent = Utils.formatToman(totals.total);
+  }
+  
+  static renderCoupons() {
+    const visibleCoupons = CouponManager.getVisible();
+    const container = document.getElementById('coupons-list');
+    
+    if (visibleCoupons.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: var(--space-2xl); grid-column: 1 / -1;">
+          <div style="font-size: 4rem; margin-bottom: var(--space-lg); color: var(--text-tertiary);">
+            <i class="fas fa-tag"></i>
+          </div>
+          <h4 style="margin-bottom: var(--space-md);">کد تخفیف فعالی وجود ندارد</h4>
+          <p style="color: var(--text-secondary);">به زودی کدهای تخفیف جدید اضافه خواهد شد</p>
+        </div>
+      `;
+      return;
+    }
+    
+    container.innerHTML = visibleCoupons.map(coupon => {
+      const isValid = CouponManager.isValid(coupon);
+      
+      return `
+        <div class="coupon-card ${!isValid ? 'expired' : ''}">
+          <div class="coupon-status ${isValid ? 'active' : 'inactive'}">
+            ${isValid ? 'فعال' : 'منقضی'}
+          </div>
+          
+          <div class="coupon-code">${coupon.code}</div>
+          <div style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            ${coupon.description}
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+            <div style="background: var(--gradient-primary); color: white; padding: var(--space-xs) var(--space-md); 
+                       border-radius: var(--radius-full); font-weight: 600;">
+              ${coupon.discount}% تخفیف
+            </div>
+            
+            <button class="btn btn-sm btn-primary" onclick="applyCouponCode('${coupon.code}')" ${!isValid ? 'disabled' : ''}>
+              <i class="fas fa-copy"></i>
+              <span>استفاده</span>
+            </button>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; color: var(--text-tertiary); font-size: 0.85rem;">
+            <div>
+              <i class="fas fa-calendar"></i>
+              <span>${coupon.expiry ? Utils.formatDate(coupon.expiry) : 'بدون انقضا'}</span>
+            </div>
+            <div>
+              <i class="fas fa-users"></i>
+              <span>${coupon.usedCount || 0}/${coupon.maxUses || '∞'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderAdminProducts() {
+    const products = ProductManager.getAll();
+    const container = document.getElementById('admin-products-list');
+    
+    container.innerHTML = products.map(product => {
+      const finalPrice = product.price * (100 - (product.discount || 0)) / 100;
+      
+      return `
+        <div style="padding: var(--space-md); border-bottom: 1px solid var(--glass-border);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-weight: 600; margin-bottom: var(--space-xs);">${product.title}</div>
+              <div style="display: flex; gap: var(--space-md); font-size: 0.85rem; color: var(--text-secondary);">
+                <span>${product.category}</span>
+                <span>قیمت: ${Utils.formatToman(product.price)}</span>
+                <span>تخفیف: ${product.discount || 0}%</span>
+                <span>موجودی: ${product.stock}</span>
+                <span>${product.featured ? '⭐ ویژه' : ''}</span>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-xs);">
+              <button class="btn btn-sm btn-secondary" onclick="editProduct('${product.id}')">
+                <i class="fas fa-edit"></i>
+                <span>ویرایش</span>
+              </button>
+              <button class="btn btn-sm btn-secondary" onclick="deleteProduct('${product.id}')">
+                <i class="fas fa-trash"></i>
+                <span>حذف</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderAdminCoupons() {
+    const coupons = CouponManager.getAll();
+    const container = document.getElementById('admin-coupons-list');
+    
+    container.innerHTML = coupons.map(coupon => {
+      const isValid = CouponManager.isValid(coupon);
+      
+      return `
+        <div style="padding: var(--space-md); border-bottom: 1px solid var(--glass-border);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-weight: 600; margin-bottom: var(--space-xs);">
+                ${coupon.code}
+                ${!coupon.visible ? '🔒' : ''}
+              </div>
+              <div style="display: flex; gap: var(--space-md); font-size: 0.85rem; color: var(--text-secondary);">
+                <span>تخفیف: ${coupon.discount}%</span>
+                <span>استفاده: ${coupon.usedCount || 0}/${coupon.maxUses || '∞'}</span>
+                <span>${coupon.expiry ? `انقضا: ${Utils.formatDate(coupon.expiry)}` : 'بدون انقضا'}</span>
+                <span style="color: ${coupon.active ? 'var(--success)' : 'var(--danger)'};">
+                  ${coupon.active ? 'فعال' : 'غیرفعال'}
+                </span>
+                <span style="color: ${coupon.visible ? 'var(--success)' : 'var(--warning)'};">
+                  ${coupon.visible ? 'نمایش' : 'مخفی'}
+                </span>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-xs);">
+              <button class="btn btn-sm btn-secondary" onclick="toggleCouponVisibility('${coupon.id}')">
+                <i class="fas fa-eye${coupon.visible ? '' : '-slash'}"></i>
+              </button>
+              <button class="btn btn-sm btn-secondary" onclick="toggleCouponStatus('${coupon.id}')">
+                <i class="fas fa-power-off"></i>
+              </button>
+              <button class="btn btn-sm btn-secondary" onclick="deleteCoupon('${coupon.id}')">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderUserTickets() {
+    const tickets = TicketManager.getUserTickets();
+    const container = document.getElementById('tickets-list');
+    
+    if (tickets.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: var(--space-2xl); color: var(--text-tertiary);">
+          <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: var(--space-md);"></i>
+          <p>تیکتی ثبت نکرده‌اید</p>
+        </div>
+      `;
+      return;
+    }
+    
+    container.innerHTML = tickets.map(ticket => {
+      const statusColors = {
+        open: 'var(--info)',
+        replied: 'var(--success)',
+        closed: 'var(--danger)',
+        waiting: 'var(--warning)'
+      };
+      
+      const statusTexts = {
+        open: 'باز',
+        replied: 'پاسخ داده شده',
+        closed: 'بسته',
+        waiting: 'در انتظار پاسخ'
+      };
+      
+      return `
+        <div class="card" style="cursor: pointer; margin-bottom: var(--space-md);" onclick="viewTicket('${ticket.id}')">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <div style="font-weight: 600;">${ticket.subject}</div>
+            <div style="background: ${statusColors[ticket.status] || 'var(--text-tertiary)'}; 
+                       color: white; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); 
+                       font-size: 0.8rem;">
+              ${statusTexts[ticket.status] || ticket.status}
+            </div>
+          </div>
+          
+          <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: var(--space-sm);">
+            ${ticket.category} • ${Utils.formatDate(ticket.createdAt)}
+          </div>
+          
+          <div style="color: var(--text-primary); line-height: 1.5;">
+            ${ticket.messages && ticket.messages[0] ? 
+              ticket.messages[0].content.substring(0, 100) + '...' : 
+              'بدون پیام'
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderTicketThread(ticketId) {
+    const ticket = TicketManager.getById(ticketId);
+    if (!ticket) return;
+    
+    document.getElementById('ticket-thread-title').textContent = ticket.subject;
+    document.getElementById('ticket-thread').style.display = 'block';
+    
+    const messagesContainer = document.getElementById('ticket-messages');
+    messagesContainer.innerHTML = ticket.messages.map(msg => `
+      <div class="ticket-message ${msg.sender}">
+        <div class="ticket-message-header">
+          <span>${msg.sender === 'admin' ? '👨‍💼 پشتیبانی' : '👤 شما'}</span>
+          <span>${Utils.formatDate(msg.timestamp)}</span>
+        </div>
+        <div class="ticket-message-content">
+          ${msg.content}
+        </div>
+      </div>
+    `).join('');
+    
+    // Scroll to bottom
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    
+    // Show/hide reply form
+    const replyForm = document.getElementById('ticket-reply-form');
+    if (ticket.status === 'closed') {
+      replyForm.style.display = 'none';
+    } else {
+      replyForm.style.display = 'block';
+    }
+  }
+  
+  static renderAdminTickets() {
+    const tickets = TicketManager.getAll();
+    const container = document.getElementById('admin-tickets-list');
+    
+    if (tickets.length === 0) {
+      container.innerHTML = '<p style="color: var(--text-tertiary); text-align: center; padding: var(--space-xl);">تیکتی وجود ندارد</p>';
+      return;
+    }
+    
+    container.innerHTML = tickets.map(ticket => {
+      const statusColors = {
+        open: 'var(--info)',
+        replied: 'var(--success)',
+        closed: 'var(--danger)',
+        waiting: 'var(--warning)'
+      };
+      
+      return `
+        <div style="padding: var(--space-md); border-bottom: 1px solid var(--glass-border);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <div style="font-weight: 600;">${ticket.subject}</div>
+            <div style="background: ${statusColors[ticket.status] || 'var(--text-tertiary)'}; 
+                       color: white; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); 
+                       font-size: 0.8rem;">
+              ${ticket.status}
+            </div>
+          </div>
+          
+          <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: var(--space-sm);">
+            ${ticket.category} • ${Utils.formatDate(ticket.createdAt)} • 
+            ${ticket.messages ? `${ticket.messages.length} پیام` : 'بدون پیام'}
+          </div>
+          
+          <div style="display: flex; gap: var(--space-xs);">
+            <button class="btn btn-sm btn-secondary" onclick="adminViewTicket('${ticket.id}')">
+              <i class="fas fa-eye"></i>
+              <span>مشاهده</span>
+            </button>
+            ${ticket.status !== 'closed' ? `
+              <button class="btn btn-sm btn-secondary" onclick="adminReplyTicket('${ticket.id}')">
+                <i class="fas fa-reply"></i>
+                <span>پاسخ</span>
+              </button>
+              <button class="btn btn-sm btn-secondary" onclick="adminCloseTicket('${ticket.id}')">
+                <i class="fas fa-times"></i>
+                <span>بستن</span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static renderAdminPurchases() {
+    const purchases = PurchaseManager.getAll();
+    const container = document.getElementById('admin-purchases-list');
+    
+    if (purchases.length === 0) {
+      container.innerHTML = '<p style="color: var(--text-tertiary); text-align: center; padding: var(--space-xl);">خریدی ثبت نشده است</p>';
+      return;
+    }
+    
+    container.innerHTML = purchases.map(purchase => {
+      const statusColors = {
+        pending: 'var(--warning)',
+        completed: 'var(--success)',
+        cancelled: 'var(--danger)'
+      };
+      
+      const statusTexts = {
+        pending: 'در انتظار',
+        completed: 'تکمیل شده',
+        cancelled: 'لغو شده'
+      };
+      
+      return `
+        <div style="padding: var(--space-md); border-bottom: 1px solid var(--glass-border);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <div>
+              <div style="font-weight: 600; margin-bottom: var(--space-xs);">${purchase.user?.name || 'نامشخص'}</div>
+              <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                ${purchase.user?.phone || 'بدون شماره'} • ${Utils.formatDate(purchase.createdAt)}
+              </div>
+            </div>
+            
+            <div style="text-align: left;">
+              <div style="background: ${statusColors[purchase.status] || 'var(--text-tertiary)'}; 
+                         color: white; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); 
+                         font-size: 0.8rem; margin-bottom: var(--space-xs);">
+                ${statusTexts[purchase.status] || purchase.status}
+              </div>
+              <div style="font-weight: 600; color: var(--accent-primary);">
+                ${Utils.formatToman(purchase.total || 0)}
+              </div>
+            </div>
+          </div>
+          
+          <div style="color: var(--text-secondary); font-size: 0.9rem;">
+            ${purchase.items?.length || 0} محصول • 
+            ${purchase.coupon ? `کد تخفیف: ${purchase.coupon.code}` : 'بدون تخفیف'}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  static updateStats() {
+    const products = ProductManager.getAll();
+    const purchases = PurchaseManager.getAll();
+    const tickets = TicketManager.getAll();
+    const coupons = CouponManager.getVisible();
+    const stats = PurchaseManager.getStats();
+    
+    document.getElementById('total-products').textContent = products.length;
+    document.getElementById('total-sales').textContent = purchases.length;
+    document.getElementById('active-coupons-count').textContent = coupons.length;
+    
+    document.getElementById('admin-total-products').textContent = products.length;
+    document.getElementById('admin-total-sales').textContent = purchases.length;
+    document.getElementById('admin-total-revenue').textContent = Utils.formatToman(stats.totalRevenue);
+    document.getElementById('admin-active-tickets').textContent = tickets.filter(t => t.status !== 'closed').length;
+  }
+}
+
+// ==================== MODAL CONTROLLERS ====================
+class ModalController {
+  static openModal(modalId) {
+    document.getElementById(modalId).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  static closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  
+  static openCartModal() {
+    UIRenderer.renderCart();
+    this.openModal('cart-modal');
+  }
+  
+  static openAdminModal() {
+    this.openModal('admin-modal');
+  }
+  
+  static openSupportModal() {
+    UIRenderer.renderUserTickets();
+    this.openModal('support-modal');
+  }
+  
+  static openCheckoutModal() {
+    this.openModal('checkout-modal');
+  }
+  
+  static openCouponsModal() {
+    UIRenderer.renderCoupons();
+    this.openModal('coupons-modal');
+  }
+}
+
+// ==================== EVENT HANDLERS ====================
+window.addEventListener('DOMContentLoaded', () => {
+  // Initialize UI
+  UIRenderer.renderCategories();
+  UIRenderer.renderProducts(ProductManager.getAll(), 'products-grid');
+  UIRenderer.renderFeaturedProducts();
+  UIRenderer.updateStats();
+  CartManager.updateCartUI();
+  
+  // Initialize particles
+  if (typeof particlesJS !== 'undefined') {
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: "#00ffd5" },
+        shape: { type: "circle" },
+        opacity: { value: 0.3, random: true },
+        size: { value: 3, random: true },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: "#7b61ff",
+          opacity: 0.1,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1,
+          direction: "none",
+          random: true,
+          straight: false,
+          out_mode: "out",
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: { enable: true, mode: "repulse" },
+          onclick: { enable: true, mode: "push" }
+        }
+      }
+    });
+  }
+  
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+  
+  // Theme toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('light-mode');
+    themeToggle.innerHTML = isDark ? 
+      '<i class="fas fa-sun"></i>' : 
+      '<i class="fas fa-moon"></i>';
+    localStorage.setItem('rexshop_theme', isDark ? 'light' : 'dark');
+  });
+  
+  // Load saved theme
+  const savedTheme = localStorage.getItem('rexshop_theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+  }
+  
+  // Search functionality
+  const searchInput = document.getElementById('search-products');
+  searchInput.addEventListener('input', Utils.debounce((e) => {
+    const query = e.target.value;
+    if (query.trim()) {
+      const results = ProductManager.search(query);
+      UIRenderer.renderProducts(results, 'products-grid', true);
+    } else {
+      UIRenderer.renderProducts(ProductManager.getAll(), 'products-grid');
+    }
+  }, 300));
+  
+  // Sort functionality
+  const sortSelect = document.getElementById('sort-products');
+  sortSelect.addEventListener('change', (e) => {
+    const products = ProductManager.getAll();
+    const sorted = ProductManager.sort(products, e.target.value);
+    UIRenderer.renderProducts(sorted, 'products-grid');
+  });
+  
+  // Product form
+  const productForm = document.getElementById('product-form');
+  productForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const productData = {
+      title: document.getElementById('product-title').value,
+      price: parseInt(document.getElementById('product-price').value),
+      category: document.getElementById('product-category').value,
+      discount: parseInt(document.getElementById('product-discount').value) || 0,
+      stock: parseInt(document.getElementById('product-stock').value),
+      image: document.getElementById('product-image').value,
+      description: document.getElementById('product-description').value,
+      featured: false
+    };
+    
+    ProductManager.add(productData);
+    UIRenderer.renderAdminProducts();
+    UIRenderer.updateStats();
+    productForm.reset();
+  });
+  
+  // Coupon form
+  const couponForm = document.getElementById('coupon-form');
+  couponForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const couponData = {
+      code: document.getElementById('coupon-code').value,
+      discount: parseInt(document.getElementById('coupon-discount').value),
+      expiry: document.getElementById('coupon-expiry').value || null,
+      maxUses: document.getElementById('coupon-max-uses').value ? 
+        parseInt(document.getElementById('coupon-max-uses').value) : null,
+      description: document.getElementById('coupon-description').value,
+      visible: document.getElementById('coupon-visible').checked
+    };
+    
+    CouponManager.add(couponData);
+    UIRenderer.renderAdminCoupons();
+    UIRenderer.updateStats();
+    couponForm.reset();
+  });
+  
+  // Ticket form
+  const ticketForm = document.getElementById('new-ticket-form');
+  ticketForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const ticketData = {
+      subject: document.getElementById('ticket-subject').value,
+      category: document.getElementById('ticket-category').value,
+      messages: [{
+        id: Utils.generateId('msg'),
+        content: document.getElementById('ticket-message').value,
+        sender: 'user',
+        timestamp: new Date().toISOString()
+      }]
+    };
+    
+    TicketManager.create(ticketData);
+    UIRenderer.renderUserTickets();
+    ticketForm.reset();
+    ModalController.closeModal('support-modal');
+    NotificationSystem.success('موفقیت', 'تیکت شما ارسال شد. به زودی پاسخ داده خواهد شد.');
+  });
+  
+  // Checkout form
+  const checkoutForm = document.getElementById('checkout-form');
+  checkoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const checkoutData = {
+      user: {
+        name: `${document.getElementById('checkout-first-name').value} ${document.getElementById('checkout-last-name').value}`,
+        phone: document.getElementById('checkout-phone').value,
+        email: document.getElementById('checkout-email').value
+      },
+      items: state.cart.map(item => ({
+        productId: item.productId,
+        quantity: item.quantity
+      })),
+      coupon: state.activeCoupon,
+      total: CartManager.getTotal().total,
+      notes: document.getElementById('checkout-notes').value
+    };
+    
+    // Simulate file upload
+    const fileInput = document.getElementById('receipt-image');
+    if (fileInput.files.length > 0) {
+      checkoutData.receipt = 'uploaded';
+    }
+    
+    PurchaseManager.create(checkoutData);
+    UIRenderer.renderAdminPurchases();
+    UIRenderer.updateStats();
+    ModalController.closeModal('checkout-modal');
+  });
+  
+  // Cart buttons
+  document.querySelectorAll('.cart-btn').forEach(btn => {
+    btn.addEventListener('click', () => ModalController.openCartModal());
+  });
+});
+
+// ==================== GLOBAL FUNCTIONS ====================
+window.addToCart = (productId) => {
+  CartManager.add(productId);
+};
+
+window.updateCartQuantity = (productId, quantity) => {
+  CartManager.update(productId, quantity);
+};
+
+window.removeFromCart = (productId) => {
+  CartManager.remove(productId);
+};
+
+window.clearCart = () => {
+  CartManager.clear();
+};
+
+window.applyCouponCode = (code) => {
+  if (CouponManager.apply(code)) {
+    UIRenderer.renderCart();
+  }
+};
+
+window.applyCoupon = () => {
+  const code = document.getElementById('coupon-code-input').value;
+  if (code) {
+    applyCouponCode(code);
+  }
+};
+
+window.viewProductDetails = (productId) => {
+  const product = ProductManager.getById(productId);
+  if (!product) return;
+  
+  const finalPrice = product.price * (100 - (product.discount || 0)) / 100;
+  
+  NotificationSystem.info(product.title, `
+    <div style="margin-bottom: var(--space-md);">
+      <strong>توضیحات:</strong> ${product.description}
+    </div>
+    <div style="margin-bottom: var(--space-md);">
+      <strong>قیمت:</strong> ${Utils.formatToman(product.price)}
+      ${product.discount ? ` → ${Utils.formatToman(finalPrice)} (${product.discount}% تخفیف)` : ''}
+    </div>
+    <div>
+      <strong>موجودی:</strong> ${product.stock} عدد
+    </div>
+  `, 10000);
+};
+
+window.filterByCategory = (category) => {
+  const products = ProductManager.getByCategory(category);
+  UIRenderer.renderProducts(products, 'products-grid', true);
+  document.getElementById('search-products').value = '';
+  document.getElementById('sort-products').value = 'default';
+  
+  NotificationSystem.info('فیلتر محصولات', `نمایش محصولات دسته‌بندی "${category}"`);
+};
+
+window.loadMoreProducts = () => {
+  state.productsDisplayCount += 6;
+  UIRenderer.renderProducts(ProductManager.getAll(), 'products-grid');
+};
+
+window.scrollToProducts = () => {
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+};
+
+window.showActiveCoupons = () => {
+  ModalController.openCouponsModal();
+};
+
+window.openSupportModal = () => {
+  ModalController.openSupportModal();
+};
+
+window.openAdminModal = () => {
+  ModalController.openAdminModal();
+};
+
+window.closeCartModal = () => {
+  ModalController.closeModal('cart-modal');
+};
+
+window.closeAdminModal = () => {
+  ModalController.closeModal('admin-modal');
+  state.adminLoggedIn = false;
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+};
+
+window.closeSupportModal = () => {
+  ModalController.closeModal('support-modal');
+  document.getElementById('ticket-thread').style.display = 'none';
+};
+
+window.closeCheckoutModal = () => {
+  ModalController.closeModal('checkout-modal');
+};
+
+window.closeCouponsModal = () => {
+  ModalController.closeModal('coupons-modal');
+};
+
+window.loginAdmin = () => {
+  const password = document.getElementById('admin-password').value;
+  if (password === CONFIG.ADMIN_PASSWORD) {
+    state.adminLoggedIn = true;
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    UIRenderer.renderAdminProducts();
+    UIRenderer.renderAdminCoupons();
+    UIRenderer.renderAdminTickets();
+    UIRenderer.renderAdminPurchases();
+    UIRenderer.updateStats();
+    NotificationSystem.success('ورود موفق', 'به پنل مدیریت خوش آمدید');
+  } else {
+    NotificationSystem.error('خطا', 'رمز عبور نادرست است');
+  }
+};
+
+window.logoutAdmin = () => {
+  state.adminLoggedIn = false;
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('admin-password').value = '';
+  ModalController.closeModal('admin-modal');
+  NotificationSystem.success('خروج', 'از پنل مدیریت خارج شدید');
+};
+
+window.showAdminSection = (section) => {
+  // Hide all sections
+  document.querySelectorAll('.admin-section').forEach(el => {
+    el.style.display = 'none';
+  });
+  
+  // Remove active class from all nav items
+  document.querySelectorAll('.admin-nav-item').forEach(el => {
+    el.classList.remove('active');
+  });
+  
+  // Show selected section
+  document.getElementById(`admin-${section}-section`).style.display = 'block';
+  
+  // Add active class to clicked nav item
+  event.target.closest('.admin-nav-item').classList.add('active');
+  state.currentAdminSection = section;
+};
+
+window.editProduct = (productId) => {
+  const product = ProductManager.getById(productId);
+  if (!product) return;
+  
+  document.getElementById('product-title').value = product.title;
+  document.getElementById('product-price').value = product.price;
+  document.getElementById('product-category').value = product.category;
+  document.getElementById('product-discount').value = product.discount || 0;
+  document.getElementById('product-stock').value = product.stock;
+  document.getElementById('product-image').value = product.image || '';
+  document.getElementById('product-description').value = product.description || '';
+  
+  // Change form to update mode
+  const form = document.getElementById('product-form');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  submitBtn.innerHTML = '<i class="fas fa-save"></i><span>به‌روزرسانی محصول</span>';
+  
+  // Remove previous update listener
+  const oldSubmit = form._updateHandler;
+  if (oldSubmit) {
+    form.removeEventListener('submit', oldSubmit);
+  }
+  
+  // Add new update listener
+  const updateHandler = (e) => {
+    e.preventDefault();
+    
+    const updates = {
+      title: document.getElementById('product-title').value,
+      price: parseInt(document.getElementById('product-price').value),
+      category: document.getElementById('product-category').value,
+      discount: parseInt(document.getElementById('product-discount').value) || 0,
+      stock: parseInt(document.getElementById('product-stock').value),
+      image: document.getElementById('product-image').value,
+      description: document.getElementById('product-description').value
+    };
+    
+    ProductManager.update(productId, updates);
+    UIRenderer.renderAdminProducts();
+    UIRenderer.renderProducts(ProductManager.getAll(), 'products-grid');
+    UIRenderer.renderFeaturedProducts();
+    UIRenderer.updateStats();
+    
+    // Reset form
+    form.reset();
+    submitBtn.innerHTML = '<i class="fas fa-plus"></i><span>افزودن محصول</span>';
+    form.removeEventListener('submit', updateHandler);
+    form._updateHandler = null;
+  };
+  
+  form._updateHandler = updateHandler;
+  form.addEventListener('submit', updateHandler);
+};
+
+window.deleteProduct = (productId) => {
+  if (confirm('آیا از حذف این محصول مطمئن هستید؟')) {
+    ProductManager.delete(productId);
+    UIRenderer.renderAdminProducts();
+    UIRenderer.renderProducts(ProductManager.getAll(), 'products-grid');
+    UIRenderer.renderFeaturedProducts();
+    UIRenderer.updateStats();
+  }
+};
+
+window.clearProductForm = () => {
+  document.getElementById('product-form').reset();
+  const submitBtn = document.querySelector('#product-form button[type="submit"]');
+  submitBtn.innerHTML = '<i class="fas fa-plus"></i><span>افزودن محصول</span>';
+};
+
+window.toggleCouponVisibility = (couponId) => {
+  const coupon = CouponManager.getById(couponId);
+  if (coupon) {
+    CouponManager.update(couponId, { visible: !coupon.visible });
+    UIRenderer.renderAdminCoupons();
+  }
+};
+
+window.toggleCouponStatus = (couponId) => {
+  const coupon = CouponManager.getById(couponId);
+  if (coupon) {
+    CouponManager.update(couponId, { active: !coupon.active });
+    UIRenderer.renderAdminCoupons();
+  }
+};
+
+window.deleteCoupon = (couponId) => {
+  if (confirm('آیا از حذف این کد تخفیف مطمئن هستید؟')) {
+    CouponManager.delete(couponId);
+    UIRenderer.renderAdminCoupons();
+    UIRenderer.updateStats();
+  }
+};
+
+window.clearCouponForm = () => {
+  document.getElementById('coupon-form').reset();
+};
+
+window.viewTicket = (ticketId) => {
+  UIRenderer.renderTicketThread(ticketId);
+};
+
+window.closeTicketThread = () => {
+  document.getElementById('ticket-thread').style.display = 'none';
+};
+
+window.sendTicketReply = () => {
+  const message = document.getElementById('ticket-reply-message').value;
+  if (!message.trim()) return;
+  
+  // Get current ticket ID from somewhere (we need to store it)
+  // For now, we'll use the first ticket
+  const tickets = TicketManager.getUserTickets();
+  if (tickets.length === 0) return;
+  
+  const ticketId = tickets[0].id; // This should be improved
+  TicketManager.addMessage(ticketId, message, false);
+  UIRenderer.renderTicketThread(ticketId);
+  document.getElementById('ticket-reply-message').value = '';
+};
+
+window.adminViewTicket = (ticketId) => {
+  // Open a modal to view ticket details
+  const ticket = TicketManager.getById(ticketId);
+  if (!ticket) return;
+  
+  let messagesHTML = ticket.messages.map(msg => `
+    <div style="padding: var(--space-md); background: ${msg.sender === 'admin' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(59, 130, 246, 0.1)'}; 
+               border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+      <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs); font-size: 0.9rem; color: var(--text-secondary);">
+        <span>${msg.sender === 'admin' ? 'پشتیبانی' : 'کاربر'}</span>
+        <span>${Utils.formatDate(msg.timestamp)}</span>
+      </div>
+      <div>${msg.content}</div>
+    </div>
+  `).join('');
+  
+  NotificationSystem.info(ticket.subject, `
+    <div style="max-height: 300px; overflow-y: auto; margin-bottom: var(--space-md);">
+      ${messagesHTML}
+    </div>
+    <div style="display: flex; gap: var(--space-sm);">
+      <button class="btn btn-sm btn-primary" onclick="adminReplyTicket('${ticketId}')">
+        <i class="fas fa-reply"></i>
+        <span>پاسخ</span>
+      </button>
+      ${ticket.status !== 'closed' ? `
+        <button class="btn btn-sm btn-secondary" onclick="adminCloseTicket('${ticketId}')">
+          <i class="fas fa-times"></i>
+          <span>بستن تیکت</span>
+        </button>
+      ` : ''}
+    </div>
+  `, 15000);
+};
+
+window.adminReplyTicket = (ticketId) => {
+  const reply = prompt('پاسخ خود را وارد کنید:');
+  if (reply && reply.trim()) {
+    TicketManager.addMessage(ticketId, reply.trim(), true);
+    UIRenderer.renderAdminTickets();
+    NotificationSystem.success('موفقیت', 'پاسخ شما ارسال شد');
+  }
+};
+
+window.adminCloseTicket = (ticketId) => {
+  if (confirm('آیا از بستن این تیکت مطمئن هستید؟')) {
+    TicketManager.updateStatus(ticketId, 'closed');
+    UIRenderer.renderAdminTickets();
+    NotificationSystem.success('موفقیت', 'تیکت بسته شد');
+  }
+};
+
+window.copyCardNumber = () => {
+  Utils.copyToClipboard(CONFIG.CARD_NUMBER)
+    .then(() => NotificationSystem.success('موفقیت', 'شماره کارت کپی شد'))
+    .catch(() => NotificationSystem.error('خطا', 'خطا در کپی کردن شماره کارت'));
+};
+
+window.openPaymentGuide = () => {
+  NotificationSystem.info('راهنمای پرداخت', `
+    <div style="line-height: 1.6;">
+      <p><strong>مراحل پرداخت:</strong></p>
+      <ol style="padding-right: var(--space-lg); margin-bottom: var(--space-md);">
+        <li>مبلغ سفارش را به شماره کارت بالا واریز کنید</li>
+        <li>از رسید بانکی عکس بگیرید</li>
+        <li>عکس رسید را در قسمت مربوطه آپلود کنید</li>
+        <li>روی دکمه "تایید و ثبت سفارش" کلیک کنید</li>
+      </ol>
+      <p><strong>توجه:</strong> پس از ثبت سفارش، در کمتر از ۲۴ ساعت با شما تماس گرفته خواهد شد.</p>
+    </div>
+  `, 10000);
+};
+
+window.updateCartModal = () => {
+  UIRenderer.renderCart();
+};
+
+window.exportData = () => {
+  const data = {
+    products: state.products,
+    coupons: state.coupons,
+    purchases: state.purchases,
+    tickets: state.tickets,
+    exportedAt: new Date().toISOString(),
+    version: CONFIG.VERSION
+  };
+  
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `rexshop_backup_${new Date().toISOString().split('T')[0]}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  NotificationSystem.success('موفقیت', 'داده‌ها با موفقیت دانلود شد');
+};
+</script>
+</body>
+</html>
